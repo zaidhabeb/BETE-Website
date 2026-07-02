@@ -1,38 +1,45 @@
-import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Dashboard from "./pages/Admin/Dashboard";
+import Home from "./pages/Home";
+import Login from "./pages/Admin/Login";
+import Products from "./pages/Admin/Products";
+import { useEffect, useState } from "react";
+import { translations } from "./data/translations";
 
 function App() {
+  const [language, setLanguage] = useState("he");
+
+  useEffect(() => {
+    document.documentElement.dir = translations[language].dir;
+    document.documentElement.lang = language;
+  }, [language]);
+
   return (
-    <main className="site">
-      <nav className="navbar">
-        <div className="logo">BETE</div>
-        <div className="links">
-          <a>ראשי</a>
-          <a>קטגוריות</a>
-          <a>גלריה</a>
-          <a>צור קשר</a>
-        </div>
-      </nav>
+    <BrowserRouter>
+      <Routes>
 
-      <section className="hero">
-        <div className="heroText">
-          <p className="tag">أثاث منزلي ومفروشات</p>
-          <h1>BETE</h1>
-          <h2>ריהוט לבית בעיצוב יוקרתי</h2>
-          <p>
-            סלונים, חדרי שינה, פינות אוכל וריהוט משלים באיכות גבוהה ובשירות אישי.
-          </p>
+        <Route
+          path="/"
+          element={
+            <Home
+              language={language}
+              setLanguage={setLanguage}
+            />
+          }
+        />
+        <Route path="/admin/products" element={<Products />} />
 
-          <div className="buttons">
-            <a className="primary" href="https://wa.me/972500000000" target="_blank">
-              קבלו הצעת מחיר
-            </a>
-            <a className="secondary" href="#contact">
-              צור קשר
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
+        <Route
+          path="/admin-login"
+          element={<Login />}
+        />
+        <Route
+          path="/admin"
+          element={<Dashboard />}
+        />
+
+      </Routes>
+    </BrowserRouter>
   );
 }
 
